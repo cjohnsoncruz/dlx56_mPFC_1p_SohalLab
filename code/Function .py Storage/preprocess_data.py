@@ -2,6 +2,7 @@
 #################### HYPERPARAMETER DEFINITIONS
 ## set hyperparameter dict for analysis run 
 import os
+from pathlib import Path
 import numpy as np
 import pandas as pd
 
@@ -21,19 +22,18 @@ hyper_param_dict['data_type'] = "event_rate"
 
 #################### LOCATION NAMES
 #current files- 9/3/24 replaced old 
-analysis_data_to_use_folder = '11-Dec-2024_event_fixed_stage_labels'
-datasets_location = f"/content/drive/MyDrive/Colab Notebooks/Sohal Lab Datasets/time-series including WT CLNZ dataset/{analysis_data_to_use_folder} Dataset Source/"
-# datasets_location = "/content/drive/MyDrive/Colab Notebooks/Sohal Lab Datasets/Time-series activity datasets/"
+analysis_data_to_use_folder = 'Earlier MATLAB exports'
+datasets_location = str(Path(__file__).resolve().parents[2] / 'data' / analysis_data_to_use_folder) + os.sep
 timeseries_loc = datasets_location
-#specify filenames 
-analysis_data_to_use = '11-Dec-2024'
-enriched_by_stage_path = f'main_datasets_complexTACO- neurons_activity by task phase_{analysis_data_to_use}.xls' #300 shuff, april 24 run
+analysis_data_to_use = '10-Dec-2024'
+enriched_by_stage_path = str(
+    Path(__file__).resolve().parents[2] / 'data' / 'Processed dataset regeneration inputs'
+    / 'Saved enrichment results' / f'main_datasets_complexTACO- neurons_activity by task phase_{analysis_data_to_use}.xls'
+)
 analysis_config_path = []
-# enriched_by_stage_path = 'complexTACO- neurons_activity by task phase_15-Apr-2024.xls' #300 shuff, april 24 run
-# post_activity_timeseries = datasets_location + 'post_outcome_neurons_trial sig activity_timeseries.csv'
 post_activity_timeseries = datasets_location + f'post_outcome_main_datasets_neurons_trial activity timeseries data_{analysis_data_to_use}_timeseries.csv'
 
-trial_tseries_save_name = f'single_trial_post_neuron_timeseries_w_enrichment_{analysis_data_to_use}_.csv'
+trial_tseries_save_name = 'single_trial_post_neuron_timeseries_w_enrichment_11-Dec-2024_.csv'
 hyper_param_dict['trial_tseries_save_name'] = trial_tseries_save_name
 stage_col = 'task_phase_vec'
 

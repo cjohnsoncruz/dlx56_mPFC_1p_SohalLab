@@ -1,53 +1,110 @@
 # Datasets for main Figures 1–6
 
-The December 2026 revision uses **seven files in `data/`** for the plots below. The SVM notebook also uses **four score tables and one run record in `results/`**. These 12 files total 449 MB. To run the notebooks in order without skipping unrelated reads, include the extras below.
+**To generate figures from saved results, use the [15 plotting inputs](main_figure_datasets.csv)** marked `read_through_main_panels=yes`. **To regenerate the processed data from scratch, use the [35 session objects](rebuild_datasets.csv)** marked `from_scratch=yes`. The two workflows overlap only when you go on to plot the rebuilt results.
 
-[Downloadable file inventory](main_figure_datasets.csv) · Paths start at the repository root. The CSV includes the notebook, read cell, purpose, size, Parquet row count and SHA-256 for each file. Cell numbers count all notebook cells from zero, including Markdown.
+| Goal | Files to supply | What the workflow does |
+|---|---:|---|
+| Plot the main panels from saved results | 15 | Reads saved trial and model results, two workbooks, two example MAT files and a trial-count CSV. |
+| Rebuild both trial tables and model results from scratch | 35 | Uses session rasters and frame labels. Recomputes enrichment with fresh shuffles. |
+| Rebuild with the original enrichment (default) | 37 | Uses the same 35 sessions plus two enrichment spreadsheets. Skips shuffling. |
+| Rebuild from MATLAB exports | 3 | Uses one trial CSV and the two enrichment spreadsheets. Skips session extraction and shuffling. |
 
-## Seven inputs in `data/`
+Choose one rebuild route. **To plot afterwards, add five unchanged files** to that route. A complete run from scratch through the main panels therefore starts with **40 files**. See [how rebuilt tables feed the notebooks](#plotting-after-a-rebuild) and the [rebuild commands](REBUILD.md).
 
-| File | Main panels | Use |
-|---|---|---|
-| `2024_Dlx Inscopix_Task Performance.xlsx` | 1K–M | Per-mouse trials to criterion, genotype and treatment day. Joins to error types on Mouse ID. |
-| `Inscopix Mice Rules and Error types by session.xlsx` | 1M | Perseverative errors by session. Merged before plotting all three behavior panels. |
-| `13_4_WT_RS2.mat` | 1I | EXTRACT spatial weights of accepted, deduplicated cells for the example field of view. |
-| `13_4_WT_RS2_spike_plot.mat` | 2A | Example calcium traces, time vector and event ticks. |
-| `matlab-made_trial_timeseries_normalized_2026-01-31 17.parquet` | 2C–F, 5A–B, 6A–B | Trial activity and enrichment for heatmaps, cell fractions, t-SNE and ensemble overlap. Also loaded in SVM and autoencoder setup. |
-| `Autoencoder_latent_space_21_Feb_2026_500Sample.parquet` | 5F–G, 6E–F | Latent coordinates and labels, 500 samples per comparison, ensemble and group. Also selects ensembles for the index plots. |
-| `NN 1000 bootstrap_ DB index results_24_Jun_2025.parquet` | 5H, 6G | Davies–Bouldin index, 1,000 model runs per comparison, ensemble and group. |
+## Plotting from saved results
 
-**Autoencoder inputs.** Cell 8 loads the June 2025 table with 1,000 runs per comparison, ensemble and genotype-treatment group. Cell 9 assigns those scores to `score_df` for the Davies–Bouldin plots in 5H and 6G. The latent scatter plots use the February 2026 embeddings.
+Twelve files supply the plots or select their inputs. The notebooks also read a trial-count CSV and two whole-population score tables before the main plots finish.
 
-## SVM scores and run record
+| Coverage | `data/` | `results/` | Total files | Size | Outside Git |
+|---|---:|---:|---:|---:|---:|
+| Main plot inputs and run record | 7 | 5 | **12** | 449.1 MB | 7 |
+| Run in order through the main panels | 8 | 7 | **15** | 452.0 MB | 9 |
+| Run all four plotting notebooks to the end | 8 | 11 | **19** | 461.0 MB | 13 |
+
+All 19 files were present locally on December 14, 2026. The rows are cumulative. Sizes use decimal MB.
+
+**What to supply with a fresh checkout of `9efbf4d`**
+
+Git ignores the January 2026 trial table, the February 2026 latent embeddings and all listed files under `results/`. For the main plots, supply those two Parquet files and the five SVM files below. For sequential execution through the main panels, also supply both March 22 whole-population files from the February results folder. The trial-count CSV is already in Git.
+
+[CSV inventory](main_figure_datasets.csv) · Filter `in_git_commit` to `no` for files to supply separately. Filter `main_plot_input` or `read_through_main_panels` to `yes` for the first or second row above. Paths start at the repository root. Cell numbers start at zero and include Markdown. The CSV records local byte sizes, Parquet row counts and SHA-256 checksums. Git can change CSV line endings on checkout.
+
+### Seven direct inputs in `data/`
+
+| File | Main panels | In Git | Use |
+|---|---|---|---|
+| `2024_Dlx Inscopix_Task Performance.xlsx` | 1K–M | Yes | Per-mouse trials to criterion, genotype and treatment day. Joins to error types on Mouse ID. |
+| `Inscopix Mice Rules and Error types by session.xlsx` | 1M | Yes | Perseverative errors by session. Merged before plotting all three behavior panels. |
+| `13_4_WT_RS2.mat` | 1I | Yes | EXTRACT spatial weights of accepted, deduplicated cells for the example field of view. |
+| `13_4_WT_RS2_spike_plot.mat` | 2A | Yes | Example calcium traces, time vector and event ticks. |
+| `matlab-made_trial_timeseries_normalized_2026-01-31 17.parquet` | 2C–F, 5A–B, 6A–B | No | Trial activity and enrichment for heatmaps, cell fractions, t-SNE and ensemble overlap. Also loaded in SVM and autoencoder setup. |
+| `Autoencoder_latent_space_21_Feb_2026_500Sample.parquet` | 5F–G, 6E–F | No | Latent coordinates and labels, 500 samples per comparison, ensemble and group. Also selects ensembles for the index plots. |
+| `NN 1000 bootstrap_ DB index results_24_Jun_2025.parquet` | 5H, 6G | Yes | Davies–Bouldin index, 1,000 model runs per comparison, ensemble and group. |
+
+The autoencoder notebook uses only the 1,000-run bootstrap file. Cell 8 loads the June 2025 table with 1,000 runs per comparison, ensemble and genotype-treatment group. Cell 9 assigns those scores to `score_df` for the Davies–Bouldin plots in 5H and 6G. The latent scatter plots use the February 2026 embeddings.
+
+### SVM scores and run record
 
 All five files below are in `results/figure_5_prep_mid_decoding figures_15_Feb_2026/`. The 1,000-run May 2025 tables in `data/` belong to the earlier analysis. The revision uses 10,000 runs and includes a label-permuted reference.
 
-| File | Main panels | Use |
-|---|---|---|
-| `Decoder- Out of Distribution - run version record.csv` | 3B–C, 4B–C, 5C–D, 6C–D | Selects the latest run per decoding type. The loader reads the run_output_filename column. |
-| `Decode (Out of Distrib) 10000 pseudopop post_outcome_activity 16_Feb_2026.parquet` | 3B–C, 4B–C | Cross-condition generalization scores and classification counts. |
-| `Decode (LABEL PERMUTE- Out of Distrib) 10000 pseudopop post_outcome_activity 15_Feb_2026.parquet` | 3B–C, 4B–C | Label-permuted scores and counts for the null bands. |
-| `Decode enrich_unit 10000 pseudopop post_outcome_activity 15_Feb_2026.parquet` | 5C, 6C | Within-condition SVM scores averaged over folds for each pseudopopulation. |
-| `Timebin 12_window Decoding- 10000_bootstrap post_outcome_activity 15_Feb_2026.parquet` | 5D, 6D | Time-window SVM accuracy relative to outcome. |
+| File | Main panels | In Git | Use |
+|---|---|---|---|
+| `Decoder- Out of Distribution - run version record.csv` | 3B–C, 4B–C, 5C–D, 6C–D | No | Selects the latest run per decoding type. The loader reads the run_output_filename column. |
+| `Decode (Out of Distrib) 10000 pseudopop post_outcome_activity 16_Feb_2026.parquet` | 3B–C, 4B–C | No | Cross-condition generalization scores and classification counts. |
+| `Decode (LABEL PERMUTE- Out of Distrib) 10000 pseudopop post_outcome_activity 15_Feb_2026.parquet` | 3B–C, 4B–C | No | Label-permuted scores and counts for the null bands. |
+| `Decode enrich_unit 10000 pseudopop post_outcome_activity 15_Feb_2026.parquet` | 5C, 6C | No | Within-condition SVM scores averaged over folds for each pseudopopulation. |
+| `Timebin 12_window Decoding- 10000_bootstrap post_outcome_activity 15_Feb_2026.parquet` | 5D, 6D | No | Time-window SVM accuracy relative to outcome. |
 
-## Additional files read by the notebooks
+### Additional files read by the notebooks
 
-- **Run through the main panels in order** — include the 12 files above and these three extra reads (15 files, 452 MB total). The first is in `data/`. The last two are in the same February results folder as the main scores. The SVM loader automatically reads all selected decoding types.
+- **Run through the main panels in order** — include the 12 files above and these three extra files (15 files, 452.0 MB total). The first is in `data/`. The last two are in the same February results folder as the main scores. The SVM loader automatically reads all selected decoding types.
 
-| File | Main panels | Use |
-|---|---|---|
-| `Task Stage Trial count per Subject.csv` | — | Trial counts in the additional summary section before the example imaging panels. |
-| `Decode (Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 22_Mar_2026.parquet` | — | Whole-population scores loaded automatically with the main decoder scores. |
-| `Decode (PERMUTED Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 22_Mar_2026.parquet` | — | Whole-population label-permuted scores loaded automatically with the main decoder scores. |
+| File | Main panels | In Git | Use |
+|---|---|---|---|
+| `Task Stage Trial count per Subject.csv` | — | Yes | Trial counts in the additional summary section before the example imaging panels. |
+| `Decode (Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 22_Mar_2026.parquet` | — | No | Whole-population scores loaded automatically with the main decoder scores. |
+| `Decode (PERMUTED Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 22_Mar_2026.parquet` | — | No | Whole-population label-permuted scores loaded automatically with the main decoder scores. |
 
-- **Run all four notebooks through their final cells** — also include the four files below (19 files, 461 MB total). The SVM notebook switches to `results/figure_5_prep_mid_decoding figures_post_outcome_activity_25_Mar_2026/` in the later revision section. These files are only used there.
+- **Run all four notebooks through their final cells** — also include the four files below (19 files, 461.0 MB total). The SVM notebook switches to `results/figure_5_prep_mid_decoding figures_post_outcome_activity_25_Mar_2026/` in the later revision section. These files are only used there.
 
-| File | Main panels | Use |
-|---|---|---|
-| `Decoder- Out of Distribution - run version record.csv` | — | Second run record for the revision analyses after the main plots. |
-| `Decode (Activity Match CCGP) 1000 iter post_outcome_activity 25_Mar_2026.parquet` | — | Activity-matched CCGP for the later revision section. |
-| `Decode (Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 25_Mar_2026.parquet` | — | Whole-population CCGP for the later revision section. |
-| `Decode (PERMUTED Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 25_Mar_2026.parquet` | — | Whole-population label-permuted CCGP for the later revision section. |
+| File | Main panels | In Git | Use |
+|---|---|---|---|
+| `Decoder- Out of Distribution - run version record.csv` | — | No | Second run record for the revision analyses after the main plots. |
+| `Decode (Activity Match CCGP) 1000 iter post_outcome_activity 25_Mar_2026.parquet` | — | No | Activity-matched CCGP for the later revision section. |
+| `Decode (Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 25_Mar_2026.parquet` | — | No | Whole-population CCGP for the later revision section. |
+| `Decode (PERMUTED Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 25_Mar_2026.parquet` | — | No | Whole-population label-permuted CCGP for the later revision section. |
+
+## Regenerating the processed data
+
+[Rebuild inventory](rebuild_datasets.csv) · All 38 source files are under `data/Processed dataset regeneration inputs/`, grouped into `MATLAB session objects/` (35 files), `Saved enrichment results/` (2 files) and `MATLAB trial activity exports/` (1 file). Filter one route column to `yes`. For a single trial table, also filter `revision_trials` or `legacy_trials` to `yes`. Paths are relative to the repository root. Sizes and SHA-256 checksums describe the local source files.
+
+| Route column | Revision alone | Legacy alone | Both, counting shared files once | Combined size |
+|---|---:|---:|---:|---:|
+| `from_scratch` | 35 | 35 | 35 | 4.627 GB |
+| `saved_enrichment` | 36 | 36 | 37 | 4.635 GB |
+| `matlab_exports` | 2 | 2 | 3 | 176.5 MB |
+
+The session objects are the earliest inputs supported by this repository. They contain spike rasters and frame labels already extracted from recordings. The two example MAT files for Figures 1I and 2A serve a different purpose.
+
+- The **revision trial table** supplies the ensemble plots, the four SVM analyses and the autoencoder embeddings. The saved-enrichment routes use the January 2026 enrichment spreadsheet.
+- The **legacy trial table** supplies the 1,000-run Davies–Bouldin analysis. Its saved enrichment comes from the December 2024 spreadsheet. The 10,000-run autoencoder dataset is unused in every route.
+- The two saved trial Parquets are optional comparison targets for `--verify`. You can also train models directly from them. The rebuild creates both tables when starting from source data.
+
+**Fresh checkout.** The 35 session objects, January enrichment spreadsheet and trial CSV are outside commit `9efbf4d`. The December spreadsheet was in `data/` at that commit and now lives in `data/Processed dataset regeneration inputs/Saved enrichment results/`. The column `path_in_9efbf4d` gives the former path where available. A blank means the file needs to be supplied separately for routes that use it.
+
+[Files outside the saved figure run](data_excluded_from_main_figure_run.csv) · Of 231 files under the organized data subfolders, 38 are source files for at least one route, one is the saved legacy trial table, and 192 are outside these workflows. The 171 files in `data/Supplementary analysis datasets/` are outside the main rebuild.
+
+## Plotting after a rebuild
+
+The [plotting inventory](main_figure_datasets.csv) maps every saved file to its role in the rebuilt main-panel run. The `rebuilt_path` column follows the example paths in the [rebuild guide](REBUILD.md).
+
+| `after_main_rebuild` | Files | How the main notebooks use them |
+|---|---:|---|
+| `reuse` | 5 | Keep both behavior workbooks, `13_4_WT_RS2.mat`, `13_4_WT_RS2_spike_plot.mat` and `Task Stage Trial count per Subject.csv`. All five are in Git. |
+| `generated` | 8 | Read the new revision trial table, embeddings, Davies–Bouldin scores, four SVM score tables and their run record. |
+| `unused` | 6 | The rebuilt SVM record omits two March 22 whole-population reads. Four March 25 files belong to later sections only. |
+
+This gives **13 plotting inputs** after a rebuild. The generated legacy trial table is an intermediate for model training. The published score tables remain necessary to reproduce the exact published model values. Fresh shuffles and model fits can change results.
 
 ## Where the main panels are saved
 
@@ -63,7 +120,7 @@ Panel letters follow *Full Revision Manuscript Text v5*, including the field of 
 
 ## Reproduction notes
 
-- These are the four revision plotting notebooks. `code/main.py` still lists older notebook names. The inventory starts from saved analysis tables, so it excludes raw preprocessing inputs, model weights and the separate `Canon Paper Notebooks/` workflow.
-- On another machine, check `code/config.yaml`, the SVM notebook’s `run_record_loc` values and both records’ absolute `run_output_filename` paths. The February record also names an older, now-empty January subfolder in `run_dataset_used`. The plotting code uses this field as metadata. The current notebooks load the identically named trial file directly from `data/`. The historical file was unavailable for a byte comparison.
-- Figure 1D–G reports Cho et al. (2020) behavior and synchrony. I found no corresponding plotting input in these notebooks. The list also excludes the histology image in 1H and diagrams assembled separately.
-- I traced the file reads and save calls, checked the two run records against the saved notebook outputs, inspected the workbooks and MATLAB structures, and read every listed Parquet file in batches with PyArrow 18.1.0. I did not rerun the full notebooks or train models.
+- From the repository root, run `python code/main.py --check` to check the 15 saved inputs, or add `--full` for all 19. Remove `--check` to run the four revision notebooks. See the [rebuild guide](REBUILD.md) for source data, model training and how to select regenerated results.
+- Decoder scores resolve relative to their run record. The February record names a historical January directory in `run_dataset_used`. The plotting code treats this as metadata and reads the trial table directly from `data/`. The historical copy was unavailable for byte comparison.
+- Figure 1D-G reports Cho et al. (2020) behavior and synchrony. The notebooks contain no corresponding plotting input. This inventory also excludes the histology image in 1H, separately assembled diagrams, reviewer-only workflows and the separate `Canon Paper Notebooks/` workflow.
+- All 19 local checksums match the inventory. Verification included the input cells and save paths. Full notebook execution and figure rendering remain unverified.

@@ -46,3 +46,47 @@ if __name__ == '__main__':
     print('Notebook setup complete:')
     for k, v in info.items():
         print(f'  {k}: {v}')
+
+# Local notebooks use the checkout containing this module. A result CSV may
+# instead contain an absolute Windows path from the original workstation.
+from pathlib import Path
+
+CODE = Path(__file__).resolve().parent
+ROOT = CODE.parent
+RESULTS = ROOT / "results"
+
+
+def readable_path(path):
+    """Support the nested MATLAB export filenames on Windows without registry edits."""
+    path = Path(path)
+    if os.name == "nt" and not str(path).startswith("\\\\?\\"):
+        name = os.path.abspath(path)
+        if len(name) >= 248:
+            return Path("\\\\?\\UNC\\" + name[2:] if name.startswith("\\\\") else "\\\\?\\" + name)
+    return path
+
+
+def recorded_path(value, folder=None):
+    """Rebase a recorded filename without rewriting the original run record."""
+    parts = str(value).replace("\\", "/").split("/")
+    if folder is not None:
+        # Decoder scores live alongside their record, including regenerated runs.
+        candidate = readable_path(Path(folder) / parts[-1])
+        if candidate.is_file():
+            return candidate
+    for parent in ("data", "results"):
+        if parent in parts:
+            child = Path(*parts[parts.index(parent)+1:])
+            candidate = readable_path(ROOT / parent / child)
+            if candidate.exists():
+                return candidate
+            if parent == "data" and child.name == "matlab-made_trial_timeseries_normalized_2026-01-31 17.parquet":
+                return ROOT / "data" / child.name
+            if parent == "data" and child.name == "Dlx56_Normalized Trial Calcium Timeseries_20_Jun_2025.parquet":
+                return ROOT / "data" / "Previous paper analysis datasets" / child.name
+    return readable_path(value)
+
+
+def input_path(variable, default):
+    """Opt in to regenerated inputs without overwriting the paper's files."""
+    return readable_path(os.environ.get(variable) or default)

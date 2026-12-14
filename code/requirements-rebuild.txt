@@ -1,0 +1,7 @@
+# Install from the repository root with Python 3.10.
+-r ../requirements.txt
+pyarrow==18.1.0
+xlrd==2.0.1
+threadpoolctl>=3.1
+torch>=2.0
+tqdm>=4.64

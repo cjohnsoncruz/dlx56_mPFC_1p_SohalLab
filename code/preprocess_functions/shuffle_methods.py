@@ -48,7 +48,10 @@ def get_latest_shuffle_folder(results_dir, shuffle_type):
     log = pd.read_csv(results_dir / "shuffle_run_log.csv")
     log['type'] = log['shuffle_folder'].apply(lambda x: "dff" if "dff" in x else "raster" if "raster_none_" in x else None)
     latest = log[log['type'] == shuffle_type].iloc[-1]
-    return Path(latest['shuffle_folder']) 
+    recorded = str(latest['shuffle_folder']).replace(chr(92), '/')
+    if '/results/' in recorded:
+        return Path(results_dir) / recorded.rsplit('/results/', 1)[1]
+    return Path(recorded)
 
 ## loading saved info df
 def load_latest_shuffle_run(results_dir: Path, shuffle_storage_folder= None, shuffle_type_to_load = 'raster'):

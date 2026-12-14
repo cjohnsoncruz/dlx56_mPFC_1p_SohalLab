@@ -230,3 +230,44 @@ code/patch_notebooks_fstrings.py
 *WT_CLNZ*
 *baseline_activity*
 *time_elapsed*
+
+# Keep the existing tracked datasets visible after the data/ reorganization.
+!/data/
+/data/**
+!/data/Previous paper analysis datasets/
+!/data/Alternative datasets/
+!/data/Earlier MATLAB exports/
+!/data/Supplementary analysis datasets/
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/2024 Matlab/
+!/data/Previous paper analysis datasets/Autoencoder_latent_space_28_Jun_2025_500Sample.parquet
+!/data/Previous paper analysis datasets/Decode (Out of Distrib) 1000 pseudopop post_outcome_activity 31_May_2025.parquet
+!/data/Previous paper analysis datasets/Decode enrich_unit 1000 pseudopop post_outcome_activity 31_May_2025.parquet
+!/data/Previous paper analysis datasets/Dlx56_Normalized Trial Calcium Timeseries_20_Jun_2025.parquet
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/2024 Matlab/neurons_mean dataset activity_10-Dec-2024.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/analysis config settings_ran_10-Dec-2024.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/analysis config settings_ran_13-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/analysis config settings_ran_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_10_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_1_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_2_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_3_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_4_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_5_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_6_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_7_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_8_TACO_stage_activity_17-Nov-2025.xls
+!/data/Supplementary analysis datasets/MATLAB Single Subject Test Data/test_9_TACO_stage_activity_17-Nov-2025.xls
+!/data/Alternative datasets/Resample_ensemble_activity_w_PC_dataframe.parquet
+!/data/Previous paper analysis datasets/Timebin Decoding- 1000_bootstrap post_outcome_activity 31_May_2025.parquet
+!/data/Earlier MATLAB exports/WT_CLNZ_complexTACO- neurons_activity by task phase_13-Nov-2025.xls
+!/data/Processed dataset regeneration inputs/
+!/data/Processed dataset regeneration inputs/Saved enrichment results/
+!/data/Processed dataset regeneration inputs/Saved enrichment results/main_datasets_complexTACO- neurons_activity by task phase_10-Dec-2024.xls
+!/data/Earlier MATLAB exports/main_datasets_complexTACO- neurons_activity by task phase_10-Dec-2024_1kShuff.xls
+!/data/Earlier MATLAB exports/neurons_mean dataset activity_10-Dec-2024.xls
+!/data/Earlier MATLAB exports/neurons_mean dataset activity_18-Nov-2025.xls
+!/data/Earlier MATLAB exports/neurons_mean dataset activity_18-Nov-2025_Nov24_data.xls
+!/data/Alternative datasets/python-made_trial_timeseries_nonneg_frames_minmax_raster_2026-01-19 09.parquet
+!/data/Alternative datasets/python-made_trial_timeseries_raster_2025-12-21 12.parquet
+!/data/Earlier MATLAB exports/single_trial_post_neuron_timeseries_w_enrichment_11-Dec-2024_.csv

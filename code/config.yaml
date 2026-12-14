@@ -3,14 +3,12 @@
 
 # Data paths and source information
 data:
-  # Root directories
-  root_dir: "c:\\Users\\13car\\Dropbox\\local_github_repos_personal\\dlx56_mPFC_1p_SohalLab\\code"
-  data_dir: "c:\\Users\\13car\\Dropbox\\local_github_repos_personal\\dlx56_mPFC_1p_SohalLab\\data"
-  results_dir: "C:\\Users\\13car\\Dropbox\\local_github_repos_personal\\dlx56_mPFC_1p_SohalLab\\results"
-
-  # Source dataset location with date
+  # Relative paths resolve from the directory containing this YAML file.
+  root_dir: "."
+  data_dir: "../data"
+  results_dir: "../results"
   source_dataset_date: "24-Nov-2024_hour_19"
-  source_dataset_location: "C:\\Users\\13car\\Dropbox\\local_github_repos_personal\\dlx56_mPFC_1p_SohalLab\\data\\dataset_objects_24-Nov-2024_hour_19"
+  source_dataset_location: "../data/Processed dataset regeneration inputs/MATLAB session objects"
 
   # Data types available
   data_types: ['spikes', 'dff']

@@ -4,7 +4,10 @@ import h5py
 import pandas as pd
 from pathlib import Path
 import numpy as np
-from trial_detection import return_trial_num_at_frame, build_phase_masks, get_trial_stage_map
+if __package__:
+    from .trial_detection import return_trial_num_at_frame, build_phase_masks, get_trial_stage_map
+else:
+    from trial_detection import return_trial_num_at_frame, build_phase_masks, get_trial_stage_map
 
 def load_all_matlab_objects(source_dir, pattern="object", verbose=True, expected_count=35):
     """Load all MATLAB object files from a directory."""

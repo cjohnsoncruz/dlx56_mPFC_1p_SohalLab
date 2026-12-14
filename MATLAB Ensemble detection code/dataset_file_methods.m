@@ -11,7 +11,8 @@ classdef dataset_file_methods
                 dataset_folders = "/sohal1/cjcruz/Dlx mice inscopix/Dataset Components _11_23_24/dataset_objects_24-Nov-2024_hour_19"
             else
                 %for concordance with CANON taco ensembles used in paper, %which used "Dataset Components_11_23_24/dataset_objects_24-Nov-2024_hour_19"
-                    dataset_folders = fullfile(fileparts(fileparts(mfilename('fullpath'))), "data", "dataset_objects_24-Nov-2024_hour_19");
+                    dataset_folders = fullfile(fileparts(fileparts(mfilename('fullpath'))), "data", ...
+                        "Processed dataset regeneration inputs", "MATLAB session objects");
                 % dataset_folders = "G:\My Drive\Colab Notebooks\Sohal Lab Datasets\Raw Mouse Datasets\dataset_object_storage"; %not canon taco ensembles
             end
         end

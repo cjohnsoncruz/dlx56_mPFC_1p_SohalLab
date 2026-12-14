@@ -39,6 +39,8 @@ def load_config(config_path: str = 'config.yaml') -> Dict[str, Any]:
     baseline_zscore
     """
     config_path = Path(config_path)
+    if not config_path.is_absolute() and not config_path.exists():
+        config_path = Path(__file__).resolve().parent / config_path
 
     if not config_path.exists():
         raise FileNotFoundError(f"Configuration file not found: {config_path}")
@@ -55,10 +57,8 @@ def load_config(config_path: str = 'config.yaml') -> Dict[str, Any]:
         raise ValueError(f"Missing required configuration sections: {missing_sections}")
 
     # Convert string paths to Path objects
-    config['data']['root_dir'] = Path(config['data']['root_dir'])
-    config['data']['data_dir'] = Path(config['data']['data_dir'])
-    config['data']['results_dir'] = Path(config['data']['results_dir'])
-    config['data']['source_dataset_location'] = Path(config['data']['source_dataset_location'])
+    for key in ('root_dir', 'data_dir', 'results_dir', 'source_dataset_location'):
+        config['data'][key] = (config_path.resolve().parent / config['data'][key]).resolve()
 
     # Create results directories if they don't exist
     results_dir = config['data']['results_dir']
