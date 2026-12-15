@@ -54,6 +54,9 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parent
 ROOT = CODE.parent
 RESULTS = ROOT / "results"
+SVM_ROOT = ROOT / "data" / "SVM decoding results"
+SVM_MAIN = SVM_ROOT / "Main figure decoding"
+SVM_SUPPLEMENTARY = SVM_ROOT / "Supplementary decoding"
 
 
 def readable_path(path):

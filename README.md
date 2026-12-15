@@ -82,7 +82,9 @@ Run `python code/main.py` through the main panels or `python code/main.py --full
 Git ignores `results/` contents by default (see `.gitignore`). If you need the folder present in a fresh clone, add an empty `results/.gitkeep`.
 
 ## Data locations
-The revision notebooks read from both `data/` and `results/`. Keep the folder layout shown in the [inventory](code/main_figure_datasets.csv).
+All 19 saved plotting inputs live in `data/`. The [inventory](code/main_figure_datasets.csv) lists the 15 used through the main panels and four more for the complete notebooks. The two SVM records and nine score tables live under `data/SVM decoding results/`. Use Git LFS for the 196 MB within-condition score table. In a new checkout with Git LFS installed, run `git lfs pull` before checking the inputs.
+
+Supply the January 2026 trial table and February 2026 embeddings separately, or follow the [rebuild guide](code/REBUILD.md). New scores, figures and executed notebooks go under `results/`.
 
 ## Reproducibility notes
 - All save paths are repository-relative.

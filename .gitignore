@@ -271,3 +271,19 @@ code/patch_notebooks_fstrings.py
 !/data/Alternative datasets/python-made_trial_timeseries_nonneg_frames_minmax_raster_2026-01-19 09.parquet
 !/data/Alternative datasets/python-made_trial_timeseries_raster_2025-12-21 12.parquet
 !/data/Earlier MATLAB exports/single_trial_post_neuron_timeseries_w_enrichment_11-Dec-2024_.csv
+
+# Saved SVM scores and run records used by the revision notebooks.
+!/data/SVM decoding results/
+!/data/SVM decoding results/Main figure decoding/
+!/data/SVM decoding results/Main figure decoding/Decode (LABEL PERMUTE- Out of Distrib) 10000 pseudopop post_outcome_activity 15_Feb_2026.parquet
+!/data/SVM decoding results/Main figure decoding/Decode (Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 22_Mar_2026.parquet
+!/data/SVM decoding results/Main figure decoding/Decode (Out of Distrib) 10000 pseudopop post_outcome_activity 16_Feb_2026.parquet
+!/data/SVM decoding results/Main figure decoding/Decode (PERMUTED Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 22_Mar_2026.parquet
+!/data/SVM decoding results/Main figure decoding/Decode enrich_unit 10000 pseudopop post_outcome_activity 15_Feb_2026.parquet
+!/data/SVM decoding results/Main figure decoding/Decoder- Out of Distribution - run version record.csv
+!/data/SVM decoding results/Main figure decoding/Timebin 12_window Decoding- 10000_bootstrap post_outcome_activity 15_Feb_2026.parquet
+!/data/SVM decoding results/Supplementary decoding/
+!/data/SVM decoding results/Supplementary decoding/Decode (Activity Match CCGP) 1000 iter post_outcome_activity 25_Mar_2026.parquet
+!/data/SVM decoding results/Supplementary decoding/Decode (Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 25_Mar_2026.parquet
+!/data/SVM decoding results/Supplementary decoding/Decode (PERMUTED Out of Distrib Whole Pop) 1000 pseudopop post_outcome_activity 25_Mar_2026.parquet
+!/data/SVM decoding results/Supplementary decoding/Decoder- Out of Distribution - run version record.csv

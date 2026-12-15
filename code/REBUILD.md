@@ -15,7 +15,7 @@ python code/rebuild_trials.py --source exports --check
 python code/rebuild_trials.py --source exports --legacy --check
 ```
 
-The first two commands check the four revision notebooks, their stopping points and the latest scores selected by each decoder record. They expect 15 and 19 saved inputs respectively. The remaining commands check alternative trial inputs independently. Each check reads paths or metadata only. Add `--verify` to a trial check to require the reference Parquet as well.
+The first two commands check the four revision notebooks, their stopping points and the latest scores selected by each decoder record. They expect 15 and 19 saved inputs respectively. Seven SVM files live in `data/SVM decoding results/Main figure decoding/`. Full runs also read four files from `data/SVM decoding results/Supplementary decoding/`. Use `git lfs pull` to retrieve the within-condition Parquet if the checkout contains a pointer. The remaining commands check alternative trial inputs independently. Each check reads paths or metadata only. Add `--verify` to a trial check to require the reference Parquet as well.
 
 ## Source files
 
@@ -64,7 +64,7 @@ python code/rebuild_models.py embeddings --trials results/rebuilt/trials.parquet
 python code/rebuild_models.py db_index --trials results/rebuilt/legacy.parquet --output results/rebuilt/db
 ```
 
-- SVM uses the v9 decoder functions for within-distribution, generalization, label-permuted generalization and time-bin scores. It writes four Parquet files plus their CSV run record. The default is 10,000 runs. The supplemental whole-population and activity-matching analyses are separate.
+- SVM uses the v9 decoder functions for within-distribution, generalization, label-permuted generalization and time-bin scores. It writes four Parquet files plus their CSV run record to the new output directory. The example uses `results/rebuilt/svm/` and leaves the saved SVM inputs under `data/` untouched. The default is 10,000 runs. The supplemental whole-population and activity-matching analyses are separate.
 - The embeddings use the revision trials and 500 held-out projections per condition. The Davies–Bouldin analysis uses the older trials and 1,000 runs per condition. The 10,000-run autoencoder dataset is unused.
 - The local PyTorch implementation adapts `autoencoder_training.ipynb` and `autoencoder_training_cloud_run_v2_streamline.ipynb` from `lightning_autoencoder` ([license](AUTOENCODER_LICENSE.txt)). It runs locally and tracks loss per fit. Training and resampling can change scores and latent coordinates. Use the saved tables for the published values.
 

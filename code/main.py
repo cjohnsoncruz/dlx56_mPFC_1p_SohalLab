@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import sys
 
-from notebook_setup import CODE, RESULTS, ROOT, input_path, recorded_path
+from notebook_setup import CODE, RESULTS, ROOT, SVM_ROOT, input_path, readable_path, recorded_path
 
 NOTEBOOKS = {
     "Revisions- Figure 1, 2 Plots v1.ipynb": "### Supplement :",
@@ -47,7 +47,7 @@ def check_inputs(full=False):
             path = input_path("DLX_DB_INDEX", path)
         elif path.name.startswith("Autoencoder_latent_space"):
             path = input_path("DLX_EMBEDDINGS", path)
-        elif entry["repository_path"].startswith("results/"):
+        elif path.parent.parent == SVM_ROOT:
             # Resolve the same most recent rows read by the SVM notebook.
             if path.suffix != ".csv":
                 continue
@@ -70,13 +70,17 @@ def check_inputs(full=False):
                     expected = {ROOT / e["repository_path"] for e in entries
                                 if (ROOT / e["repository_path"]).parent == path.parent
                                 and e["repository_path"].endswith(".parquet")}
-                    if {p.name for p in selected} != {p.name for p in expected}:
+                    if selected != {readable_path(p) for p in expected}:
                         raise ValueError(f"Latest runs in {path} differ from the inventory")
                 paths.extend(selected)
         paths.append(path)
     missing = [str(p) for p in paths if not p.is_file()]
     if missing:
         raise FileNotFoundError("Missing notebook inputs\n" + "\n".join(missing))
+    for path in paths:
+        if path.suffix == ".parquet" and path.stat().st_size < 1024:
+            if path.read_bytes().startswith(b"version https://git-lfs.github.com/spec/"):
+                raise ValueError(f"Git LFS pointer at {path}. Run git lfs pull before plotting.")
     print(f"Found {len(NOTEBOOKS)} revision notebooks and {len(paths)-len(NOTEBOOKS)} plotting inputs.")
 
 
