@@ -60,14 +60,8 @@ def load_config(config_path: str = 'config.yaml') -> Dict[str, Any]:
     for key in ('root_dir', 'data_dir', 'results_dir', 'source_dataset_location'):
         config['data'][key] = (config_path.resolve().parent / config['data'][key]).resolve()
 
-    # Create results directories if they don't exist
-    results_dir = config['data']['results_dir']
-    results_dir.mkdir(parents=True, exist_ok=True)
-
-    # Create subdirectories for different output types
-    subdirs = ['raw_data', 'shuffles', 'enrichment', 'timeseries', 'umap', 'diagnostics']
-    for subdir in subdirs:
-        (results_dir / subdir).mkdir(parents=True, exist_ok=True)
+    from results_paths import setup_preprocessing
+    setup_preprocessing(config["data"]["results_dir"])
 
     # Compute number of cores if not explicitly set
     if 'n_cores' not in config['shuffles']:

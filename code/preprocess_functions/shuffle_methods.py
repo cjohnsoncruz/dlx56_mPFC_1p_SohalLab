@@ -16,15 +16,15 @@ def log_shuffle_run(results_dir: Path, shuffle_storage_folder: Path,
                     n_shuf_per_subject: int, n_subjects: int, base_seed: int, shuffle_type = None) -> None:
     """Log a completed shuffle run to the run log CSV.
     Parameters:
-    - results_dir: Directory containing the run log
+    - results_dir: Results root containing run_logs/
     - shuffle_storage_folder: Folder where shuffle parquet files were saved
     - n_shuf_per_subject: Number of shuffles per subject
     - n_subjects: Number of subjects processed
     - base_seed: Random seed used
     """
-    shuffle_run_log_path = results_dir / "shuffle_run_log.csv"
+    shuffle_run_log_path = Path(results_dir) / "run_logs" / "shuffle_run_log.csv"
 
-    #find shuffle type from name of save
+    shuffle_run_log_path.parent.mkdir(parents=True, exist_ok=True)
 
     run_info = {'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
                 "shuffle_type": str(shuffle_type),
@@ -45,19 +45,17 @@ def log_shuffle_run(results_dir: Path, shuffle_storage_folder: Path,
 ## function to read the saved log csv and determine the right folder to pick from 
 def get_latest_shuffle_folder(results_dir, shuffle_type):
     """Get most recent shuffle folder for 'dff' or 'raster'."""
-    log = pd.read_csv(results_dir / "shuffle_run_log.csv")
+    log = pd.read_csv(Path(results_dir) / "run_logs" / "shuffle_run_log.csv")
     log['type'] = log['shuffle_folder'].apply(lambda x: "dff" if "dff" in x else "raster" if "raster_none_" in x else None)
     latest = log[log['type'] == shuffle_type].iloc[-1]
-    recorded = str(latest['shuffle_folder']).replace(chr(92), '/')
-    if '/results/' in recorded:
-        return Path(results_dir) / recorded.rsplit('/results/', 1)[1]
-    return Path(recorded)
+    from results_paths import shuffle_folder
+    return shuffle_folder(latest["shuffle_folder"], results_dir)
 
 ## loading saved info df
 def load_latest_shuffle_run(results_dir: Path, shuffle_storage_folder= None, shuffle_type_to_load = 'raster'):
     """    Load shuffles from the most recent run in the log.
     Parameters:
-        results_dir: Directory containing the run log
+        results_dir: Results root containing run_logs/
         shuffle_storage_folder=
     Returns:
     - shuffle_storage_folder: Path to the shuffle folder

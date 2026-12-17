@@ -50,10 +50,11 @@ if __name__ == '__main__':
 # Local notebooks use the checkout containing this module. A result CSV may
 # instead contain an absolute Windows path from the original workstation.
 from pathlib import Path
+import results_paths as paths
 
 CODE = Path(__file__).resolve().parent
 ROOT = CODE.parent
-RESULTS = ROOT / "results"
+RESULTS = paths.RESULTS
 SVM_ROOT = ROOT / "data" / "SVM decoding results"
 SVM_MAIN = SVM_ROOT / "Main figure decoding"
 SVM_SUPPLEMENTARY = SVM_ROOT / "Supplementary decoding"

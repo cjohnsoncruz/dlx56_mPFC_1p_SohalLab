@@ -74,12 +74,14 @@ python code/main.py --check --full
 Run `python code/main.py` through the main panels or `python code/main.py --full` to include the later revision and supplementary sections. The runner uses the active Python interpreter and writes executed copies under `results/executed_notebooks/`.
 
 ## Results save locations
-- Executed notebooks: `results/executed_notebooks/`
-- Figures: under `results/fig_{N}/<date>/...` and `results/supp_fig_{N}/<date>/...`
-  - Implemented via `save_fig_in_main_fig_dir()` in `code/Function .py Storage/helper_functions.py`.
-  - The base save root is computed relative to this repository: `results/`.
+The [results guide](code/RESULTS.md) maps the output folders and documents historical inputs. The runner writes notebook copies to `results/executed_notebooks/`.
 
-Git ignores `results/` contents by default (see `.gitignore`). If you need the folder present in a fresh clone, add an empty `results/.gitkeep`.
+- Main, supplementary and reviewer figures go to `results/figures/main/`, `results/figures/supplementary/` and `results/figures/reviewer_responses/`. The figure helper also saves a copy under `results/figures/date_sorted_figures/`.
+- Individual tests and consolidated tables go to `results/statistical_analysis/`.
+- Processing and classification runs go to `results/preprocessing/` and `results/classification/`. Run logs live in `results/run_logs/`.
+- The rebuild examples write new inputs under `results/rebuilt_datasets/`.
+
+Git ignores generated results. The repository includes `results/.gitkeep`.
 
 ## Data locations
 All 19 saved plotting inputs live in `data/`. The [inventory](code/main_figure_datasets.csv) lists the 15 used through the main panels and four more for the complete notebooks. The two SVM records and nine score tables live under `data/SVM decoding results/`. Use Git LFS for the 196 MB within-condition score table. In a new checkout with Git LFS installed, run `git lfs pull` before checking the inputs.

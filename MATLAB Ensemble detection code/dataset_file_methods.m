@@ -21,7 +21,7 @@ classdef dataset_file_methods
             if server_use
                 root_dir = "/sohal1/cjcruz/Dlx mice inscopix/Joined dataset analysis"
             else
-                root_dir = fullfile(fileparts(fileparts(mfilename('fullpath'))), "results", "matlab_ensemble_detection");
+                root_dir = fullfile(fileparts(fileparts(mfilename('fullpath'))), "results", "preprocessing", "ensemble_detection", "matlab_ensemble_detection");
             end
         end
         %

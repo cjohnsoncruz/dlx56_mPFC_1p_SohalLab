@@ -262,7 +262,7 @@ def create_run_manifest(
     --------
     >>> manifest = create_run_manifest(
     ...     config=config,
-    ...     output_dir=Path('results/shuffles/run_20250128'),
+    ...     output_dir=Path('results/preprocessing/shuffles/run_20250128'),
     ...     performance={'runtime_seconds': 12047}
     ... )
     >>> print(manifest['run_info']['run_id'])
@@ -362,7 +362,7 @@ def save_with_metadata(
     --------
     >>> save_with_metadata(
     ...     df=enrichment_df,
-    ...     filepath='results/enrichment.parquet',
+    ...     filepath='results/preprocessing/enrichment/enrichment.parquet',
     ...     config=config,
     ...     description='Ensemble enrichment from shuffle analysis',
     ...     n_shuffles=5000
@@ -424,7 +424,7 @@ def update_run_database(
     manifest : dict
         Run manifest dictionary from create_run_manifest()
     db_path : Path, optional
-        Path to run database CSV. If None, uses 'run_log.csv' in current dir.
+        Path to run database CSV. If None, uses 'results/run_logs/run_log.csv'.
     auto_create : bool
         If True, creates database if it doesn't exist
 
@@ -443,10 +443,11 @@ def update_run_database(
         raise ImportError("pandas is required for update_run_database(). Install with: pip install pandas")
 
     if db_path is None:
-        db_path = Path('run_log.csv')
+        db_path = Path(__file__).resolve().parents[2] / 'results' / 'run_logs' / 'run_log.csv'
     else:
         db_path = Path(db_path)
 
+    db_path.parent.mkdir(parents=True, exist_ok=True)
     # Extract key information from manifest
     run_record = {
         'run_id': manifest['run_info']['run_id'],

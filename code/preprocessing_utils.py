@@ -118,7 +118,8 @@ def read_shuffle_parquet_from_folder(shuffle_storage_folder: Path) -> Dict[str, 
                 # Load all parquet files from that folder
 
     all_subject_shuffles = {}
-    for parquet_file in shuffle_storage_folder.glob("*_shuffled_mean_activity.parquet"):
+    from results_paths import io_path
+    for parquet_file in io_path(shuffle_storage_folder).glob("*_shuffled_mean_activity.parquet"):
         subject_name = parquet_file.stem.replace('_shuffled_mean_activity', '')
         all_subject_shuffles[subject_name] = pd.read_parquet(parquet_file)
         print(f" Loaded: {subject_name}")

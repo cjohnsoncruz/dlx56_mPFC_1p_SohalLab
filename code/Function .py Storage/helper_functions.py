@@ -1,4 +1,5 @@
 #TO- store functions that will be useful for all plotting/processing
+import results_paths as paths
 import numpy as np
 import pandas as pd 
 import matplotlib
@@ -78,7 +79,7 @@ def save_csv_to_analysis_storage(csv_to_save: pd.DataFrame, csv_name: str, csv_f
     valid_folders = [f for f in [csv_folder_latest, csv_folder_current_run] if f is not None]
     for folder in valid_folders:
         os.makedirs(folder, exist_ok=True)
-        csv_to_save.to_csv(os.path.join(folder, csv_name))
+        csv_to_save.to_csv(paths.io_path(os.path.join(folder, csv_name)))
         print(f"Saved {csv_name} to {folder}")
 
 
@@ -86,7 +87,7 @@ def write_posthoc_to_txt_clean(posthoc_table: pd.DataFrame, output_file: str) ->
     """
     Write a posthoc table to a text file, with one comparison per line. New version better aligned with readibility
     """
-    with open(output_file, "w") as file:
+    with open(paths.io_path(output_file), "w") as file:
         for _, row in posthoc_table.iterrows():
             template = [
                 f"Comparing {row.numeric_var} of groups in {row.category_compared_within} level: " 
@@ -101,7 +102,7 @@ def write_posthoc_table_to_txt(posthoc_table: pd.DataFrame, output_file: str) ->
     """
     Write a posthoc table to a text file, with one comparison per line.
     """
-    with open(output_file, "w") as file:
+    with open(paths.io_path(output_file), "w") as file:
         for _, row in posthoc_table.iterrows():
             fig_num = row['fig_num']
             comparison      = row["category_compared_within"]
@@ -131,12 +132,12 @@ def write_posthoc_table_to_txt(posthoc_table: pd.DataFrame, output_file: str) ->
 from pathlib import Path
 # Save figures under the repository's results/ directory (two levels up from this file)
 # helper_functions.py is in code/Function .py Storage/, so parents[2] is the repo root
-main_fig_save_loc = Path(__file__).resolve().parents[2] / 'results'
+main_fig_save_loc = paths.FIGURES
 
 fig_nums = [n+1 for n in range(9)]
-fig_save_dir = {n: main_fig_save_loc / f"fig_{n}" for n in fig_nums}
-supp_fig_save_dir = {**{f's_{n}': main_fig_save_loc / f"supp_fig_{n}" for n in fig_nums},
-                     **{f'r_{n}': main_fig_save_loc / f"revision_fig_{n}" for n in fig_nums}}
+fig_save_dir = {n: paths.MAIN_FIGURES / f"fig_{n}" for n in fig_nums}
+supp_fig_save_dir = {**{f's_{n}': paths.SUPPLEMENTARY_FIGURES / f"supp_fig_{n}" for n in fig_nums},
+                     **{f'r_{n}': paths.REVIEWER_FIGURES / f"revision_fig_{n}" for n in fig_nums}}
 
 def save_fig_in_main_fig_dir(fig_obj, fig_name, folder_key, filetypes_to_save,**kwargs):
     """ Given a list of strings, dict of folder names, and template to fill, save N figures with N filetypes
@@ -151,10 +152,7 @@ def save_fig_in_main_fig_dir(fig_obj, fig_name, folder_key, filetypes_to_save,**
         datetime.now().strftime('%h'),
         datetime.now().strftime('%Y')])
     # use a clean folder name (no trailing separators); keep leading underscore only for filenames
-    date_dir = "_".join([
-        datetime.now().strftime('%d'),
-        datetime.now().strftime('%h'),
-        datetime.now().strftime('%Y')])
+    date_dir = datetime.now().strftime("%Y-%m-%d")
     #if key contains s, save in supp folder
     if type(folder_key) == str:
         save_loc = supp_fig_save_dir[folder_key]
@@ -164,13 +162,13 @@ def save_fig_in_main_fig_dir(fig_obj, fig_name, folder_key, filetypes_to_save,**
     make_folder(save_loc)
     make_folder(save_loc / date_dir)
     for fig_type in filetypes_to_save:
-        fig_obj.savefig((save_loc / date_dir / f"{fig_name}{date_tag}.{fig_type}"), **save_args)
+        fig_obj.savefig(paths.io_path(save_loc / date_dir / f"{fig_name}{date_tag}.{fig_type}"), **save_args)
 
     # also save in date-sorted folder
-    date_sorted_loc = main_fig_save_loc / 'date_sorted_figures' / date_dir
+    date_sorted_loc = paths.DATE_SORTED / date_dir
     make_folder(date_sorted_loc)
     for fig_type in filetypes_to_save:
-        fig_obj.savefig((date_sorted_loc / f"{folder_key}_{fig_name}{date_tag}.{fig_type}"), **save_args)
+        fig_obj.savefig(paths.io_path(date_sorted_loc / f"{folder_key}_{fig_name}{date_tag}.{fig_type}"), **save_args)
 
 
 def min_max_normalize(vector: np.ndarray, keep_min: bool = True) -> np.ndarray:

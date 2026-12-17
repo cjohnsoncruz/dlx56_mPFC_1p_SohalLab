@@ -6,7 +6,8 @@ import os
 from pathlib import Path
 import sys
 
-from notebook_setup import CODE, RESULTS, ROOT, SVM_ROOT, input_path, readable_path, recorded_path
+from results_paths import EXECUTED
+from notebook_setup import CODE, ROOT, SVM_ROOT, input_path, readable_path, recorded_path
 
 NOTEBOOKS = {
     "Revisions- Figure 1, 2 Plots v1.ipynb": "### Supplement :",
@@ -100,7 +101,7 @@ def main():
     check_inputs(args.full)
     if args.check:
         return
-    out = RESULTS / "executed_notebooks"
+    out = EXECUTED
     out.mkdir(parents=True, exist_ok=True)
     for name, marker in NOTEBOOKS.items():
         print(f"Running {name}", flush=True)

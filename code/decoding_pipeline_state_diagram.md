@@ -8,7 +8,7 @@ flowchart TD
     subgraph SETUP ["1. Setup & Config (Cells 0-2)"]
         direction TB
         S1[Load libraries, configs<br/>config.yaml + analysis_config.yaml]
-        S1 --> S2[Create run_output_dir<br/>results/shuffles/shuffle_run_RUN_ID/]
+        S1 --> S2[Create run_output_dir<br/>results/preprocessing/shuffles/shuffle_run_RUN_ID/]
         S2 --> SAVE_CONFIG[/"💾 config_used.yaml<br/>(copy to run_output_dir)"/]
     end
 
@@ -18,7 +18,7 @@ flowchart TD
         direction TB
         I1[Load trial time-series parquet<br/>dff or raster data]
         I1 --> I2[Extract stage_names, numeric_col,<br/>unit_mean_tseries, subject_stage_info_df]
-        I2 --> I3[Create date-stamped output_folder<br/>results/figure_5_prep_mid_decoding figures_{data_type}_{date}/]
+        I2 --> I3[Create date-stamped output_folder<br/>results/classification/svm_decoding/{timestamp}_{data_type}/]
         I3 --> I4[Create figure subfolders<br/>pdf/, png/, svg/]
         I4 --> SAVE_HYPER[/"💾 hyper_param_dict.json"/]
         I4 --> SAVE_SOURCE_TXT[/"💾 latest_figure_5_decode_setup_<br/>run_source_data.txt"/]

@@ -45,8 +45,8 @@ The session objects, January 2026 enrichment spreadsheet and trial CSV must be s
 By default the script extracts post-outcome spike trials from the session objects and reuses saved enrichment. This preserves the original ensemble membership and runs **zero shuffles**. It uses the subject list and source directory in the YAML. The exploratory dF/F setting and the v12 dF/F notebook do not select the paper spike data.
 
 ```sh
-python code/rebuild_trials.py --output results/rebuilt/trials.parquet --verify
-python code/rebuild_trials.py --legacy --output results/rebuilt/legacy.parquet --verify
+python code/rebuild_trials.py --output results/rebuilt_datasets/trial_timeseries/trials.parquet --verify
+python code/rebuild_trials.py --legacy --output results/rebuilt_datasets/trial_timeseries/legacy.parquet --verify
 ```
 
 Use new output paths. Omit `--verify` if the references are unavailable. The reference tables are `data/matlab-made_trial_timeseries_normalized_2026-01-31 17.parquet` and `data/Previous paper analysis datasets/Dlx56_Normalized Trial Calcium Timeseries_20_Jun_2025.parquet`. With saved enrichment, verification compares every column and the index exactly. The local rebuild matched both references (93,253 rows, 105 and 93 columns respectively).
@@ -59,24 +59,26 @@ Use new output paths. Omit `--verify` if the references are unavailable. The ref
 Each command requires a new output directory. The defaults are expensive. Use `--runs 1` for a small SVM or Davies–Bouldin test. Keep test directories separate from figure inputs.
 
 ```sh
-python code/rebuild_models.py svm --trials results/rebuilt/trials.parquet --output results/rebuilt/svm
-python code/rebuild_models.py embeddings --trials results/rebuilt/trials.parquet --output results/rebuilt/embeddings
-python code/rebuild_models.py db_index --trials results/rebuilt/legacy.parquet --output results/rebuilt/db
+python code/rebuild_models.py svm --trials results/rebuilt_datasets/trial_timeseries/trials.parquet --output results/rebuilt_datasets/svm/main
+python code/rebuild_models.py embeddings --trials results/rebuilt_datasets/trial_timeseries/trials.parquet --output results/rebuilt_datasets/autoencoder/embeddings
+python code/rebuild_models.py db_index --trials results/rebuilt_datasets/trial_timeseries/legacy.parquet --output results/rebuilt_datasets/autoencoder/db
 ```
 
-- SVM uses the v9 decoder functions for within-distribution, generalization, label-permuted generalization and time-bin scores. It writes four Parquet files plus their CSV run record to the new output directory. The example uses `results/rebuilt/svm/` and leaves the saved SVM inputs under `data/` untouched. The default is 10,000 runs. The supplemental whole-population and activity-matching analyses are separate.
+- SVM uses the v9 decoder functions for within-distribution, generalization, label-permuted generalization and time-bin scores. It writes four Parquet files plus their CSV run record to the new output directory. The example uses `results/rebuilt_datasets/svm/main/` and leaves the saved SVM inputs under `data/` untouched. The default is 10,000 runs. The supplemental whole-population and activity-matching analyses are separate.
 - The embeddings use the revision trials and 500 held-out projections per condition. The Davies–Bouldin analysis uses the older trials and 1,000 runs per condition. The 10,000-run autoencoder dataset is unused.
 - The local PyTorch implementation adapts `autoencoder_training.ipynb` and `autoencoder_training_cloud_run_v2_streamline.ipynb` from `lightning_autoencoder` ([license](AUTOENCODER_LICENSE.txt)). It runs locally and tracks loss per fit. Training and resampling can change scores and latent coordinates. Use the saved tables for the published values.
+
+See the [results layout](RESULTS.md) for the output folders. Each model command creates its own new subfolder.
 
 ## Select rebuilt results
 
 In PowerShell, set the following variables for the current session. For interactive notebooks use absolute paths. Start a fresh shell to return to the saved results.
 
 ```powershell
-$env:DLX_TRIALS = (Resolve-Path results/rebuilt/trials.parquet).Path
-$env:DLX_EMBEDDINGS = (Resolve-Path results/rebuilt/embeddings/embeddings.parquet).Path
-$env:DLX_DB_INDEX = (Resolve-Path results/rebuilt/db/db_index.parquet).Path
-$env:DLX_DECODER_DIR = (Resolve-Path results/rebuilt/svm).Path
+$env:DLX_TRIALS = (Resolve-Path results/rebuilt_datasets/trial_timeseries/trials.parquet).Path
+$env:DLX_EMBEDDINGS = (Resolve-Path results/rebuilt_datasets/autoencoder/embeddings/embeddings.parquet).Path
+$env:DLX_DB_INDEX = (Resolve-Path results/rebuilt_datasets/autoencoder/db/db_index.parquet).Path
+$env:DLX_DECODER_DIR = (Resolve-Path results/rebuilt_datasets/svm/main).Path
 python code/main.py --check
 ```
 
